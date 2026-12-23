@@ -932,7 +932,7 @@ function title(){
   const has=saved().length>0;
   show("title",`<h1>사랑의 화학식</h1><p class="sub">호그와트 성 탐험 · 현실 실험 연동 · 1인 플레이</p>
   <div class="col">${has?btn("cont","이어하기","","gold")+btn("local","처음부터 새로 하기"):btn("local","성문 앞으로 가기","","gold")}</div>
-  ${btn("settings","진행자 설정 (실험 코드)","","ghost")}<p class="sub">아이패드는 가로로 돌리면 더 넓게 보여요.</p>`);
+  <p class="sub">아이패드는 가로로 돌리면 더 넓게 보여요.</p>`);
 }
 function startGame(){
   started=true;document.body.classList.add("play");panel="";$("modal").style.display="none";

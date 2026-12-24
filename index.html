@@ -86,22 +86,15 @@ const TASKS={
  v:["분화구(컵)에 베이킹소다 2~3숟가락 넣기","주방세제 조금과 빨간 색소 넣기","식초를 천천히 붓고 한 걸음 물러나기","거품 높이와 시간을 재서 기록하기"],
  g:["물유리(규산나트륨) 희석액을 병에 담기 (선생님 확인)","병 바닥에 깨끗한 모래 깔기","핀셋으로 금속염 결정 넣기 (황산구리·염화칼슘·염화철)","흔들지 말고 관찰하며 색과 자라는 모양 기록하기"]};
 const SAFE={v:"※ 보안경을 쓰고, 컵 위로 얼굴을 내밀지 않기",g:"※ 물유리는 강한 염기성! 보안경·장갑 필수, 선생님과 함께, 폐액은 따로 모으기"};
-const PASS=9;
+const PASS=4;
 const QUIZ=[
 ["베이킹소다와 식초가 만나면 생기는 기체는?",["산소","이산화탄소","수소","질소"],1,"NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂"],
 ["화학 정원에 쓰는 ‘물유리’의 주성분은?",["규산나트륨","염화나트륨","탄산칼슘","황산구리"],0,"물유리는 규산나트륨 수용액이야."],
-["원자번호가 나타내는 것은?",["중성자 수","질량수","양성자 수","전자껍질 수"],2,"원자번호 = 양성자 수"],
-["물질 1몰에 들어 있는 입자 수는?",["6.02×10²³","3.14×10²³","6.02×10⁻²³","22.4×10²³"],0,"아보가드로수는 약 6.02×10²³"],
-["염화나트륨(NaCl)의 화학 결합은?",["공유 결합","금속 결합","수소 결합","이온 결합"],3,"Na⁺와 Cl⁻가 서로 끌어당겨."],
-["같은 족 전형 원소의 화학적 성질이 비슷한 까닭은?",["원자량이 같아서","원자가 전자 수가 같아서","중성자 수가 같아서","전자껍질 수가 같아서"],1,"원자가 전자가 화학 반응을 좌우해."],
-["25 ℃에서 pH 3인 수용액은?",["염기성","중성","산성","알 수 없음"],2,"pH가 7보다 작으면 산성"],
 ["화학 정원의 가지가 위로 자라는 주된 까닭은?",["자석의 힘","막 안으로 물이 들어가 터지며 가벼운 용액이 솟아서","결정이 광합성을 해서","용액이 끓어서"],1,"삼투로 막이 부풀어 터지고, 밀도가 낮은 용액이 위로 솟아."],
 ["황산구리(Ⅱ) 수용액의 색은?",["빨간색","노란색","파란색","무색"],2,"수화된 Cu²⁺ 이온이 파란색"],
-["배쓰밤이 물속에서 거품을 내는 재료의 짝은?",["탄산수소나트륨 + 구연산","소금 + 설탕","전분 + 오일","모래 + 색소"],0,"산과 만나 CO₂가 생겨."],
-["산과 염기의 중화 반응에서 공통으로 생기는 것은?",["수소 기체","물","산소 기체","이산화탄소"],1,"H⁺ + OH⁻ → H₂O"],
-["전자의 이동으로 볼 때 ‘산화’는?",["전자를 얻는 것","양성자를 잃는 것","전자를 잃는 것","중성자를 얻는 것"],2,"산화는 전자를 잃는 것"]];
+["배쓰밤이 물속에서 거품을 내는 재료의 짝은?",["탄산수소나트륨 + 구연산","소금 + 설탕","전분 + 오일","모래 + 색소"],0,"산과 만나 CO₂가 생겨."]];
 
-const DIFF=["혼자: 모든 단서를 직접 찾고, 비밀번호 4자리·퀴즈 12문제를 혼자 해결",
+const DIFF=["혼자: 모든 단서를 직접 찾고, 비밀번호 4자리·퀴즈 5문제를 혼자 해결",
  "2명: 내 눈에만 읽히는 단서를 반씩 · 비밀번호 2자리씩 · 퀴즈 6문제씩",
  "3명: 단서를 나눠 찾기 · 비밀번호 2·1·1자리 · 퀴즈 4문제씩",
  "4명: 각자 단서를 찾고 · 비밀번호 1자리씩 · 퀴즈 3문제씩"];
@@ -117,8 +110,8 @@ const G=new Set(),roster={},pending={};
 const seats=()=>[...Array(N).keys()];
 function lock(k){for(let r=0;r<300;r++){const d=[0,1,2,3].map(p=>{for(let v=0;v<10;v++)if(G.has(`L${k}:${r}:${p}:${v}`))return v;return null});
   if(d.includes(null))return{round:r,d,open:false};if(d.join("")===pw[k])return{round:r,d,open:true}}return{round:300,d:[null,null,null,null],open:false}}
-function quiz(){for(let r=0;;r++){let done=0,ok=0;for(let i=0;i<12;i++){if(G.has(`Q:${r}:${i}:1`)){done++;ok++}else if(G.has(`Q:${r}:${i}:0`))done++}
-  if(done<12)return{round:r,done,ok,pass:false};if(ok>=PASS)return{round:r,done,ok,pass:true}}}
+function quiz(){for(let r=0;;r++){let done=0,ok=0;for(let i=0;i<QUIZ.length;i++){if(G.has(`Q:${r}:${i}:1`)){done++;ok++}else if(G.has(`Q:${r}:${i}:0`))done++}
+  if(done<QUIZ.length)return{round:r,done,ok,pass:false};if(ok>=PASS)return{round:r,done,ok,pass:true}}}
 
 const all=(pre,n)=>[...Array(n).keys()].every(i=>G.has(pre+i));
 const count=(pre,n)=>[...Array(n).keys()].filter(i=>G.has(pre+i)).length;
@@ -606,12 +599,12 @@ const H=3.2;
   block(-27,-17,-9,3,-46,-44,M.stoneDk);for(let x=-25;x<-18;x+=2)windowAt(x,0,-43.95,.8,1.4);
   sprite(glowTex,0xffc060,3,3,10.2,9.4,-38.6,.55);
 }
-piece("c",0,"blamp","벽 등불","balcony",[-2.6,4.95,-20.7],[.8,1,.6],"등불 아래 성에 위에 손가락 글씨가 남아 있다.");
-piece("c",1,"bench","벤치의 목도리","balcony",[-5.4,3.8,-24],[1,1,2],"목도리 안에 접힌 편지가 들어 있다.");
+piece("c",0,"blamp","벽 등불","balcony",[-2.6,4.95,-20.7],[.8,1,.6],"등불 아래 성에 위에 손가락 글씨가 남아 있다.",{when:()=>false});
+piece("c",1,"bench","벤치의 목도리","balcony",[-5.4,3.8,-24],[1,1,2],"목도리 안에 접힌 편지가 들어 있다.",{when:()=>false});
 piece("c",2,"scope","황동 망원경","balcony",[5.35,4.5,-26.5],[1,1.6,1.3],"렌즈를 들여다보니 먼 창문에 글자가 비친다.");
-piece("c",3,"rail","눈 쌓인 난간","balcony",[-2.6,4.2,-27.8],[1.8,.9,.6],"난간의 눈을 쓸자 새겨진 글이 나온다.");
-piece("c",4,"tower","불 켜진 먼 첨탑","balcony",[10.5,9,-39],[6,10,6],"창문의 불빛이 깜빡이며 신호를 보낸다.",{reach:24,cone:.95});
-piece("c",5,"snow","눈 위의 발자국","balcony",[2.1,3.35,-24],[1.4,.4,2.4],"발자국 옆에 누가 글을 써 두었다.",{reach:1.8});
+piece("c",3,"rail","눈 쌓인 난간","balcony",[-2.6,4.2,-27.8],[1.8,.9,.6],"난간의 눈을 쓸자 새겨진 글이 나온다.",{when:()=>false});
+piece("c",4,"tower","불 켜진 먼 첨탑","balcony",[10.5,9,-39],[6,10,6],"창문의 불빛이 깜빡이며 신호를 보낸다.",{reach:24,cone:.95,when:()=>false});
+piece("c",5,"snow","눈 위의 발자국","balcony",[2.1,3.35,-24],[1.4,.4,2.4],"발자국 옆에 누가 글을 써 두었다.",{reach:1.8,when:()=>false});
 
 /* ================= 6. 도서관 ================= */
 ZN="library";
@@ -937,7 +930,7 @@ function title(){
 function startGame(){
   started=true;document.body.classList.add("play");panel="";$("modal").style.display="none";
   seenDone=new Set(Object.keys(DONE).filter(k=>DONE[k]()));seenV=lock("v").round;seenG=lock("g").round;seenQ=quiz().round;
-  if(DONE.gate())teleport((seat-1.5)*.8,0,-3,0);else teleport((seat-1.5)*.9,-1.2,13.5,0,.13);
+  held.clear();zone="gate";setMood("gate");teleport((seat-1.5)*.9,-1.2,13.5,0,.13);
   drawSigns();hud();
   if(!DONE.gate()){
     if(!videoURL)videoURL=URL.createObjectURL(new Blob([Uint8Array.from(atob(VIDEO_B64),c=>c.charCodeAt(0))],{type:"video/mp4"}));
@@ -952,9 +945,9 @@ function goal(){
   if(DONE.quiz())return"현실에서 배쓰밤을 만들러 가 주세요!";
   if(!DONE.gate())return"주문 조각 4개를 찾아 성문 열기";
   if(zone==="volcano")return DONE.v()?"용기의 불꽃 획득! 뒤쪽 문으로 돌아가기":G.has("W:v")?"현실 실험 후 코드 입력하기":"날아오는 화산탄 피하기";
-  if(zone==="forest")return DONE.g()?"사랑의 묘약 획득! 뒤쪽 문으로 돌아가기":G.has("W:g")?"현실 실험 후 코드 입력하기":`신비한 식물 찾기 ${found()} / 6`;
+  if(zone==="forest")return DONE.g()?"사랑의 묘약 획득! 뒤쪽 문으로 돌아가기":G.has("W:g")?"현실 실험 후 코드 입력하기":`신비한 식물 찾기 ${found()} / 3`;
   if(!DONE.v()||!DONE.g())return[DONE.v()?"":"왼쪽 문: 화산 게임",DONE.g()?"":"오른쪽 문: 마법의 숲"].filter(Boolean).join(" · ");
-  if(!DONE.confess())return"중앙 계단 위 탑에서 고백하기";
+  if(!DONE.confess())return"탑 발코니의 망원경으로 가서 고백하기";
   return"도서관에서 화학 실력 증명하기";
 }
 function hud(){
@@ -975,7 +968,7 @@ function side(){
 const REWARD={
  v:["p_volcano","✦ 용기의 불꽃 ✦","말포이: “화산탄을 다 피하다니… 생각보다 용감하네, 해리.”"],
  g:["p_garden","✦ 사랑의 묘약 ✦","말포이: “색이 정말 예쁘다… 사랑의 묘약 완성이야.”"],
- confess:["p_confess","✦ 고백했다 ✦","말포이: “…난 화학 지식이 풍부한 사람이 좋아.”\n도서관에서 실력을 증명하자!"],
+ confess:["p_confess","✦ 고백했다 ✦","해리: “널 좋아해!”\n말포이: “…난 화학 지식이 풍부한 사람이 좋아.”\n도서관에서 실력을 증명하자!"],
  quiz:["p_ending","✦ 지식의 증표 ✦","말포이: “너… 꽤 멋있다.\n우리, 배쓰밤 데이트 가자!”"]};
 function reward(k){if(k==="gate")return toast("끼이익… 성문이 열렸다! 안으로 걸어 들어가자.",4500);
   const[img,t,text]=REWARD[k];
@@ -1003,7 +996,7 @@ function open(o){
   if(o.type==="exit")return goHome();
   spot=o;entry="";fb="";
   if(o.type==="piece"&&mine(o.i)&&!G.has(`F:${o.group}:${o.i}`)){G.add(`F:${o.group}:${o.i}`);publish();setTimeout(changed,0)}
-  if(o.type==="plant"&&!G.has("P:"+o.i)){G.add("P:"+o.i);if(found()===6)G.add("W:g");publish();setTimeout(changed,0)}
+  if(o.type==="plant"&&!G.has("P:"+o.i)){G.add("P:"+o.i);if(found()>=3)G.add("W:g");publish();setTimeout(changed,0)}
   show("spot",`<h2>${o.name}</h2><div id="dyn"></div>${closeB()}`);dyn();
 }
 function talk(){
@@ -1050,7 +1043,7 @@ function lockBody(k){
 }
 function quizBody(){
   const Q=quiz(),r=Q.round,todo=QUIZ.map((_,i)=>i).filter(i=>mine(i)&&!G.has(`Q:${r}:${i}:0`)&&!G.has(`Q:${r}:${i}:1`));
-  let h=`<p class="sub">팀 점수 ${Q.ok} / 12 (통과 ${PASS}) · 푼 문제 ${Q.done}${r?` · ${r+1}번째 도전`:""}</p>`;
+  let h=`<p class="sub">팀 점수 ${Q.ok} / ${QUIZ.length} (통과 ${PASS}) · 푼 문제 ${Q.done}${r?` · ${r+1}번째 도전`:""}</p>`;
   if(fb)return h+`<div class="box">${fb}</div><div class="col">${btn("next","다음","","gold")}</div>`;
   if(!todo.length)return h+"<p>내 문제는 끝! 친구를 기다리는 중…</p>";
   const i=todo[0],[q,opts]=QUIZ[i];
@@ -1061,8 +1054,8 @@ function notebook(){
   show("notes",`<h2>탐색 수첩</h2><p>${itemRow()}</p>
   <div class="box"><b>성문 주문 조각</b><br>${F("gate",SPELL)}</div>
   <div class="box"><b>화산 게임</b><br>${DONE.v()?"실험 코드까지 확인":G.has("W:v")?"탈출 성공 · 현실 실험 코드 필요":"아직 도전 전"}</div>
-  <div class="box"><b>신비한 식물 ${found()} / 6</b><br>${PLANTS.map((p,i)=>G.has("P:"+i)?p.name:"？").join(" · ")}<br>${DONE.g()?"실험 코드까지 확인":G.has("W:g")?"현실 실험 코드 필요":""}</div>
-  <div class="box"><b>마음 조각</b><br>${F("c",CONF.map((_,i)=>G.has("F:c:"+i)?`${NAMES[i%N]}: 찾음`:""))}</div>${btn("close","닫기","","gold")}`);
+  <div class="box"><b>신비한 식물 ${found()} / 3</b><br>${PLANTS.map((p,i)=>G.has("P:"+i)?p.name:"？").join(" · ")}<br>${DONE.g()?"실험 코드까지 확인":G.has("W:g")?"현실 실험 코드 필요":""}</div>
+  <div class="box"><b>고백</b><br>${DONE.confess()?"고백 완료":"탑 발코니의 망원경으로 가기"}</div>${btn("close","닫기","","gold")}`);
 }
 const zoneOfSeat=k=>{const r=roster[k];return r&&r.x!==undefined?ZNAME[zoneAt(r.x,r.z)]:""};
 function team(){
@@ -1082,7 +1075,7 @@ function hintTarget(){
   if(zone==="volcano"){if(run)return"빨간 원을 피하고, 굴러오는 바위는 점프!";if(DONE.v())return spotAt(VX,1.6,12.4,"돌아가는 문");return G.has("W:v")?"‘코드 입력’ 버튼을 눌러!":"‘게임 시작’ 버튼을 눌러!"}
   if(zone==="forest"){if(DONE.g())return spotAt(FX,1.6,29.8,"돌아가는 문");if(G.has("W:g"))return"‘코드 입력’ 버튼을 눌러!";
     return things.filter(o=>o.type==="plant"&&!G.has("P:"+o.i)).sort((a,b)=>Math.hypot(a.pos.x-pos.x,a.pos.z-pos.z)-Math.hypot(b.pos.x-pos.x,b.pos.z-pos.z))[0]}
-  if(zone==="balcony"){if(DONE.confess())return spotAt(0,H+1.6,-20,"안으로 들어가는 문");if(need("c"))return pieceHint("c")||wait("c");return"오른쪽 아래 ‘고백하기’를 눌러!"}
+  if(zone==="balcony"){if(DONE.confess())return spotAt(0,H+1.6,-20,"안으로 들어가는 문");return spotAt(5.35,4.5,-26.5,"황동 망원경")}
   if(!DONE.confess())return spotAt(-11,1.8,-15.1,"중앙 홀 문");if(need("q"))return pieceHint("q")||wait("q");return byId("book");
 }
 function hint(){
@@ -1095,7 +1088,7 @@ function hint(){
 
 const ACT={
   local:()=>{try{localStorage.removeItem(SAVE)}catch(e){}G.clear();claimed=true;startGame()},
-  cont:()=>{saved().forEach(x=>G.add(x));claimed=true;startGame()},
+  cont:()=>{saved().forEach(x=>G.add(x));if(found()>=3)G.add("W:g");claimed=true;startGame()},
   vstart:()=>startVolcano(),home:()=>goHome(),reality:g=>openReality(g),
   leave:()=>{try{localStorage.removeItem(SAVE)}catch(e){}location.reload()},
   settings:()=>show("set",`<h2>진행자 설정</h2><p class="sub">현실 실험에 성공하면 알려 줄 4자리 코드예요.</p><p>화산 실험<br><input id="pv" inputmode="numeric" maxlength="4" value="${pw.v}"></p><p>화학 정원<br><input id="pg" inputmode="numeric" maxlength="4" value="${pw.g}"></p><div class="col">${btn("save","저장","","gold")}</div>`),
@@ -1116,9 +1109,9 @@ $("card").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b
 $("hint").onclick=hint;$("notes").onclick=notebook;$("jump").onpointerdown=e=>{e.preventDefault();jump()};
 
 /* ================= 화산 피하기 게임 ================= */
-const GOAL_T=40;
+const GOAL_T=20;
 let run=null,shake=0;
-const found=()=>PLANTS.filter((_,i)=>G.has("P:"+i)).length;
+const found=()=>Math.min(3,PLANTS.filter((_,i)=>G.has("P:"+i)).length);
 function resetHazards(){
   for(const h of hazards){h.on=false;h.m.visible=h.ring.visible=false;h.tail.forEach(s=>s.visible=false)}
   for(const b of boulders){b.on=false;b.m.visible=b.lane.visible=false}
@@ -1186,7 +1179,7 @@ function enterGame(z){
   held.clear();
   if(z==="volcano"){teleport(VX,0,7,0,-.07);zone=z;setMood(z);hud();if(!G.has("W:v"))vintro()}
   else{teleport(FX,0,26.5,0,-.02);zone=z;setMood(z);hud();
-    if(!G.has("W:g"))show("fintro",`<h2>마법의 숲 · 화학 정원</h2><p class="line">말포이: “이 숲 어딘가에 신비한 식물 여섯 종류가 자란대.\n전부 찾으면 사랑의 묘약을 만들 수 있어!”</p>
+    if(!G.has("W:g"))show("fintro",`<h2>마법의 숲 · 화학 정원</h2><p class="line">말포이: “이 숲 어딘가에 신비한 식물이 자란대.\n세 가지만 찾으면 사랑의 묘약을 만들 수 있어!”</p>
       <div class="box">빛기둥이 올라오는 곳을 향해 걸어가자.\n식물 가까이에서 이름 버튼을 눌러 채집해.\n쓰러진 통나무는 ‘점프’로 넘을 수 있어.</div>${btn("close","탐험 시작","","gold")}`)}
 }
 function goHome(){const right=zone==="forest";stopVolcano();hide();teleport(right?7.2:-7.2,0,-6,right?Math.PI/2:-Math.PI/2);hud()}
@@ -1197,7 +1190,7 @@ const openReality=g=>open({id:"reality-"+g,type:"reality",group:g,name:g==="v"?"
 const pending_=()=>G.has("W:v")&&!DONE.v()?"v":G.has("W:g")&&!DONE.g()?"g":"";
 function realityBody(g){
   if(DONE[g]())return `<p class="line">코드 확인 완료!</p>${btn("home","중앙 홀로 돌아가기","","gold")}`;
-  return `<p class="big">${g==="v"?"화산 게임 클리어!":"신비한 식물 6종 수집!"}\n이제 현실로 이동해 주세요</p>
+  return `<p class="big">${g==="v"?"화산 게임 클리어!":"신비한 식물 3종 수집!"}\n이제 현실로 이동해 주세요</p>
   <p>현실에서 <b>${g==="v"?"화산 실험":"화학 정원 실험"}</b>을 하고, 성공하면 진행자에게 <b>코드</b>를 받아 입력해.</p>
   <div class="box">${TASKS[g].map((x,i)=>`${i+1}. ${x}`).join("\n")}\n<span class="sub">${SAFE[g]}</span></div>
   <div class="digits">${[0,1,2,3].map(p=>`<div class="digit me">${entry[p]||"_"}</div>`).join("")}</div>
@@ -1205,7 +1198,7 @@ function realityBody(g){
 }
 function plantBody(o){
   const p=PLANTS[o.i],n=found();
-  return `<img class="plant" src="${DATA["pl"+o.i]}" alt=""><p>${p.t}</p><p class="line">수집한 식물 ${n} / 6</p>`+(G.has("W:g")&&!DONE.g()?btn("reality","현실 실험하러 가기","g","gold"):"");
+  return `<img class="plant" src="${DATA["pl"+o.i]}" alt=""><p>${p.t}</p><p class="line">수집한 식물 ${n} / 3</p>`+(G.has("W:g")&&!DONE.g()?btn("reality","현실 실험하러 가기","g","gold"):"");
 }
 
 /* ================= 조작 ================= */
@@ -1253,9 +1246,22 @@ function actors(t,dt){
   for(const a of[malfoy,...friends])if(a.root.visible){const d=Math.hypot(camera.position.x-a.root.position.x,camera.position.z-a.root.position.z);
     a.m.rotation.y=Math.atan2(camera.position.x-a.root.position.x,camera.position.z-a.root.position.z);a.label.visible=d>1.1;a.m.scale.y=1+Math.sin(t*1.8+a.root.position.x)*.0035}
 }
+function confessAtScope(){
+  if(zone!=="balcony"||DONE.confess()||Math.hypot(pos.x-5.35,pos.z+26.5)>2.2)return;
+  held.clear();for(let i=0;i<6;i++){G.add("C:"+i);G.add("F:c:"+i)}publish();changed();
+}
+/* 성문 단서 · 뜯긴 책장 빛: 찾기 전까지 반짝임 */
+const pageGlows=things.filter(o=>o.type==="piece"&&(o.group==="q"||o.group==="gate")).map(o=>{
+  const halo=sprite(glowTex,0xffd860,1.1,1.1,o.pos.x,o.pos.y,o.pos.z,.8),beam=sprite(glowTex,0xffe8a0,.35,2.2,o.pos.x,o.pos.y+.7,o.pos.z,.5);
+  halo.material.depthTest=beam.material.depthTest=false;return{o,halo,beam}});
+function glowPages(t){
+  for(const{o,halo,beam}of pageGlows){const on=zone===o.zone&&!G.has(`F:${o.group}:${o.i}`),k=Math.sin(t*4+o.i*2);
+    halo.visible=beam.visible=on;halo.scale.set(1.1+k*.25,1.1+k*.25,1);halo.material.opacity=.7+k*.25;beam.material.opacity=.4+k*.15}
+}
 function frame(t,dt){
   if(started&&!panel){move(dt);airtime(dt);
-    if(pos.z>-11.6&&Math.abs(pos.x)<100){if(pos.x<-9.3)enterGame("volcano");else if(pos.x>9.3)enterGame("forest")}
+    if(pos.z<-.45&&pos.z>-11.6&&Math.abs(pos.x)<100){ /* 마법의 문은 중앙 홀 안에서만 작동 */if(pos.x<-9.3)enterGame("volcano");else if(pos.x>9.3)enterGame("forest")}
+    confessAtScope();
     if(run){if(zone!=="volcano")stopVolcano();else updateRun(dt)}}
   if(turn){const k=Math.min(1,dt*5);yaw+=(turn.yaw-yaw)*k;pitch+=(turn.pitch-pitch)*k;if(Math.abs(turn.yaw-yaw)<.01)turn=null}
   if(started){const z=zoneAt(pos.x,pos.z);if(z!==zone){zone=z;setMood(z);hud()}
@@ -1268,7 +1274,7 @@ function frame(t,dt){
   for(const f of flames){const k=1+Math.sin(t*12+f.p)*.11+Math.sin(t*27+f.p*2)*.07;f.f.scale.set(.085*f.s*(2-k),.19*f.s*k,1);f.g.material.opacity=.36+(k-1)*.5}
   for(const o of floaters){o.b.position.y=o.y+Math.sin(t*.9+o.k)*.12;o.b.rotation.y=t*.25+o.k;for(const[h,e]of o.wings)h.rotation.z=e*(.45+Math.sin(t*4+o.k)*.32)}
   if(marker){markerT-=dt;const s=1+Math.sin(t*6)*.25;marker.scale.set(s,s,1);if(markerT<=0){scene.remove(marker);marker=null}}
-  actors(t,dt);scenery(t,dt);updateLights(t);weather(t);
+  actors(t,dt);scenery(t,dt);glowPages(t);updateLights(t);weather(t);
   const n=started&&!panel?findNear():null;if(n!==nearThing){nearThing=n}if(started)side();
   renderer.render(scene,camera);
 }
